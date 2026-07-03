@@ -1,0 +1,87 @@
+{
+  "task_id": "uiguide-001",
+  "domain": "form",
+  "url": "https://demoqa.com/automation-practice-form",
+  "goal": "Fill out the student registration form with: first name John, last name Smith, email john.smith@example.com, gender Male, mobile 8005551234, hobby Sports, address 123 Main Street Springfield. Then submit the form.",
+  "annotator": "claude-sonnet-4-6 + human-verified",
+  "annotation_date": "2026-07-03",
+  "html_snapshot": "snapshots/uiguide-001/step-00-initial.html",
+  "steps": [
+    {
+      "step_index": 1,
+      "instruction": "Type your first name in the 'First Name' field at the top of the form.",
+      "action": "type",
+      "selector": "#firstName",
+      "value": "John",
+      "element_description": "First Name text input"
+    },
+    {
+      "step_index": 2,
+      "instruction": "Type your last name in the 'Last Name' field next to the first name.",
+      "action": "type",
+      "selector": "#lastName",
+      "value": "Smith",
+      "element_description": "Last Name text input"
+    },
+    {
+      "step_index": 3,
+      "instruction": "Type your email address in the 'Email' field.",
+      "action": "type",
+      "selector": "#userEmail",
+      "value": "john.smith@example.com",
+      "element_description": "Email text input"
+    },
+    {
+      "step_index": 4,
+      "instruction": "Select your gender by clicking the 'Male' radio button.",
+      "action": "click",
+      "selector": "input[name='gender'][value='Male']",
+      "value": null,
+      "element_description": "Male gender radio button"
+    },
+    {
+      "step_index": 5,
+      "instruction": "Type your 10-digit mobile number in the 'Mobile Number' field.",
+      "action": "type",
+      "selector": "#userNumber",
+      "value": "8005551234",
+      "element_description": "Mobile Number text input"
+    },
+    {
+      "step_index": 6,
+      "instruction": "Check the 'Sports' checkbox under the Hobbies section.",
+      "action": "click",
+      "selector": "#hobbies-checkbox-1",
+      "value": null,
+      "element_description": "Sports hobby checkbox"
+    },
+    {
+      "step_index": 7,
+      "instruction": "Type your current address in the 'Current Address' text area.",
+      "action": "type",
+      "selector": "#currentAddress",
+      "value": "123 Main Street, Springfield",
+      "element_description": "Current Address textarea"
+    },
+    {
+      "step_index": 8,
+      "instruction": "Click the 'Submit' button at the bottom of the form to submit your registration.",
+      "action": "click",
+      "selector": "#submit",
+      "value": null,
+      "element_description": "Submit button"
+    }
+  ],
+  "validation": {
+    "success_signal": "modal with title 'Thanks for submitting the form' appears",
+    "success_selector": "#example-modal-sizes-title-lg",
+    "expected_values": {
+      "Student Name": "John Smith",
+      "Student Email": "john.smith@example.com",
+      "Gender": "Male",
+      "Mobile": "8005551234",
+      "Hobbies": "Sports",
+      "Address": "123 Main Street, Springfield"
+    }
+  }
+}
